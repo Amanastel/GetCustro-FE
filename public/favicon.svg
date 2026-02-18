@@ -1,0 +1,8 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 100" fill="none">
+    <rect width="100" height="100" rx="20" fill="#000000"/>
+    <!-- Central letter G -->
+    <path d="M70 35C70 28.5 65.5 24 58 24C46 24 38 34 38 50C38 66 46 76 58 76C65 76 69 72 70 66V54H56V48H76V68C74 76 68 82 58 82C42 82 32 68 32 50C32 32 42 18 58 18C68 18 74 24 76 32H70V35Z" fill="white"/>
+    <!-- AI Sparkles -->
+    <path d="M85 15L87 20L92 22L87 24L85 29L83 24L78 22L83 20L85 15Z" fill="#8b5cf6"/>
+    <path d="M20 75L21.5 79L25.5 80.5L21.5 82L20 86L18.5 82L14.5 80.5L18.5 79L20 75Z" fill="#8b5cf6"/>
+</svg>

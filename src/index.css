@@ -1,0 +1,213 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+
+
+@layer base {
+  :root {
+    --background: 222 47% 6%;
+    --foreground: 210 40% 98%;
+
+    --card: 222 47% 8%;
+    --card-foreground: 210 40% 98%;
+
+    --popover: 222 47% 10%;
+    --popover-foreground: 210 40% 98%;
+
+    --primary: 187 80% 55%;
+    --primary-foreground: 222 47% 6%;
+
+    --secondary: 270 60% 60%;
+    --secondary-foreground: 210 40% 98%;
+
+    --muted: 222 30% 15%;
+    --muted-foreground: 215 20% 55%;
+
+    --accent: 187 80% 45%;
+    --accent-foreground: 210 40% 98%;
+
+    --destructive: 0 72% 51%;
+    --destructive-foreground: 210 40% 98%;
+
+    --border: 222 30% 18%;
+    --input: 222 30% 15%;
+    --ring: 187 80% 55%;
+
+    --radius: 0.5rem;
+
+    /* Custom colors for video editor */
+    --macro-segment: 187 80% 55%;
+    --macro-segment-hover: 187 80% 65%;
+    --micro-segment: 270 60% 60%;
+    --micro-segment-hover: 270 60% 70%;
+    
+    --timeline-bg: 222 47% 5%;
+    --timeline-track: 222 30% 12%;
+    --timeline-ruler: 222 30% 20%;
+    --playhead: 45 100% 60%;
+    
+    --success: 142 71% 45%;
+    --warning: 45 100% 60%;
+    --info: 200 80% 55%;
+
+    --sidebar-background: 222 47% 7%;
+    --sidebar-foreground: 210 40% 98%;
+    --sidebar-primary: 187 80% 55%;
+    --sidebar-primary-foreground: 222 47% 6%;
+    --sidebar-accent: 222 30% 15%;
+    --sidebar-accent-foreground: 210 40% 98%;
+    --sidebar-border: 222 30% 18%;
+    --sidebar-ring: 187 80% 55%;
+  }
+
+  .light {
+    --background: 210 20% 96%;
+    --foreground: 222 47% 11%;
+
+    --card: 0 0% 100%;
+    --card-foreground: 222 47% 11%;
+
+    --popover: 0 0% 100%;
+    --popover-foreground: 222 47% 11%;
+
+    --primary: 187 80% 42%;
+    --primary-foreground: 0 0% 100%;
+
+    --secondary: 270 50% 55%;
+    --secondary-foreground: 0 0% 100%;
+
+    --muted: 210 20% 91%;
+    --muted-foreground: 215 16% 47%;
+
+    --accent: 187 60% 90%;
+    --accent-foreground: 187 80% 30%;
+
+    --destructive: 0 72% 51%;
+    --destructive-foreground: 0 0% 100%;
+
+    --border: 214 20% 84%;
+    --input: 214 20% 88%;
+    --ring: 187 80% 42%;
+
+    --macro-segment: 187 80% 42%;
+    --macro-segment-hover: 187 80% 50%;
+    --micro-segment: 270 50% 55%;
+    --micro-segment-hover: 270 50% 65%;
+
+    --timeline-bg: 210 20% 93%;
+    --timeline-track: 214 20% 88%;
+    --timeline-ruler: 214 15% 72%;
+    --playhead: 45 100% 45%;
+
+    --success: 142 71% 35%;
+    --warning: 45 100% 45%;
+    --info: 200 80% 45%;
+
+    --sidebar-background: 0 0% 100%;
+    --sidebar-foreground: 222 47% 11%;
+    --sidebar-primary: 187 80% 42%;
+    --sidebar-primary-foreground: 0 0% 100%;
+    --sidebar-accent: 210 20% 93%;
+    --sidebar-accent-foreground: 222 47% 11%;
+    --sidebar-border: 214 20% 84%;
+    --sidebar-ring: 187 80% 42%;
+  }
+}
+
+@layer base {
+  * {
+    @apply border-border;
+  }
+
+  body {
+    @apply bg-background text-foreground font-sans antialiased;
+    font-family: 'Montserrat', sans-serif;
+  }
+
+  .font-mono {
+    font-family: 'JetBrains Mono', monospace;
+  }
+}
+
+@layer components {
+  /* Segment styles */
+  .segment-macro {
+    @apply bg-primary/80 hover:bg-primary border-l-2 border-primary rounded-sm transition-all duration-150;
+  }
+
+  .segment-micro {
+    @apply bg-secondary/70 hover:bg-secondary border-l-2 border-secondary rounded-sm transition-all duration-150;
+  }
+
+  .segment-selected {
+    @apply ring-2 ring-white/50 ring-offset-1 ring-offset-transparent;
+  }
+
+  /* Timeline track */
+  .timeline-track {
+    @apply bg-timeline-track rounded-md border border-border/50;
+  }
+
+  /* Playhead */
+  .playhead {
+    @apply absolute top-0 bottom-0 w-0.5 bg-warning z-20 pointer-events-none;
+  }
+
+  .playhead::before {
+    content: '';
+    @apply absolute -top-1 left-1/2 -translate-x-1/2 w-3 h-3 bg-warning rotate-45;
+  }
+
+  /* Glow effects */
+  .glow-primary {
+    box-shadow: 0 0 20px hsl(var(--primary) / 0.3);
+  }
+
+  .glow-secondary {
+    box-shadow: 0 0 20px hsl(var(--secondary) / 0.3);
+  }
+
+  /* AI pulse animation */
+  .ai-pulse {
+    animation: ai-pulse 2s ease-in-out infinite;
+  }
+
+  @keyframes ai-pulse {
+    0%, 100% {
+      opacity: 1;
+    }
+    50% {
+      opacity: 0.5;
+    }
+  }
+
+  @keyframes shimmer {
+    0% { background-position: 200% 0; }
+    100% { background-position: -200% 0; }
+  }
+
+  /* Scrollbar styling */
+  .custom-scrollbar::-webkit-scrollbar {
+    width: 6px;
+    height: 6px;
+  }
+
+  .custom-scrollbar::-webkit-scrollbar-track {
+    @apply bg-muted/30 rounded-full;
+  }
+
+  .custom-scrollbar::-webkit-scrollbar-thumb {
+    @apply bg-muted-foreground/30 rounded-full hover:bg-muted-foreground/50 transition-colors;
+  }
+}
+
+@layer utilities {
+  .timeline-gradient {
+    background: linear-gradient(90deg, 
+      hsl(var(--timeline-bg)) 0%, 
+      hsl(var(--card)) 50%, 
+      hsl(var(--timeline-bg)) 100%
+    );
+  }
+}
