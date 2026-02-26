@@ -33,8 +33,8 @@ Ensure you have the following installed:
 1.  **Clone the repository:**
 
     ```bash
-    git clone https://github.com/your-org/getcustro_frontend.git
-    cd getcustro_frontend
+    git clone https://github.com/amanastel/GetCustro-FE.git
+    cd GetCustro-FE
     ```
 
 2.  **Install dependencies:**
